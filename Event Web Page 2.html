@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f4f7fa;
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+            font-size: 32px;
+        }
+
+        form {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        form input {
+            padding: 12px;
+            width: 260px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        form input:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 5px rgba(13, 110, 253, .4);
+            outline: none;
+        }
+
+        form button {
+            padding: 12px 20px;
+            background: #0d6efd;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        form button:hover {
+            background: #084298;
+        }
+
+        table {
+            width: 90%;
+            margin: auto;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        thead {
+            background: #0d6efd;
+            color: white;
+        }
+
+        thead th {
+            padding: 15px;
+            font-size: 18px;
+        }
+
+        tbody tr {
+            text-align: center;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        tbody tr:hover {
+            background: #f1f5ff;
+        }
+
+        tbody td {
+            padding: 12px;
+            font-size: 16px;
+        }
+
+        tbody button {
+            padding: 6px 12px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        tbody button:hover {
+            background: #a71d2a;
+        }
+    </style>
+
+    </style>
+</head>
+
+<body>
+
+    <h1>Student Registration</h1>
+
+    <form onsubmit="return false">
+        <input type="text" placeholder="Enter Student Name" id="sn">
+        <input type="text" placeholder="Enter Roll Number" id="srn">
+        <button onclick="userinput()">Submit</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Student Name</th>
+                <th>Roll Number</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="tbody">
+
+        </tbody>
+    </table>
+    <script>
+        let students = []
+        let rollnumber = []
+        function get2(i) {
+            rollnumber.splice(i, 1)
+            students.splice(i, 1)
+            let tbodydata = document.getElementById('tbody')
+            tbodydata.innerHTML = ''
+            for (let j = 0; j < students.length; j++) {
+                tbodydata.innerHTML += `<tr>
+    <td>${j + 1}</td>
+    <td>${students[j]}</td>
+    <td>${rollnumber[j]}</td>
+    <td><button onclick="get2(${j})">Delete</button></td>
+    </tr>`
+            }
+        }
+
+        function userinput() {
+            let sn = document.getElementById('sn').value
+            let srn = document.getElementById('srn').value
+            let flagvariable
+
+            if (rollnumber.length === 0) {
+                flagvariable = true
+            } else if (rollnumber.length >= 1) {
+                for (let i = 0; i < rollnumber.length; i++) {
+                    if (srn != rollnumber[i]) {
+                        flagvariable = true
+                    } else {
+                        flagvariable = false
+                        break
+                    }
+                }
+            }
+
+
+            if (flagvariable) {
+                students.push(sn)
+                rollnumber.push(srn)
+                let tbodydata = document.getElementById('tbody')
+                tbodydata.innerHTML += `<tr>
+    <td>${students.length}</td>
+    <td>${sn}</td>
+    <td>${srn}</td>
+    <td><button onclick="get2(${students.length - 1})">Delete</button></td>
+    </tr>`
+                flagvariable = false
+            } else {
+                alert('wrong roll number')
+            }
+        }
+    </script>
+</body>
+
+</html>
